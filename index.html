@@ -247,7 +247,7 @@
             padding: 24px;
             border-radius: 20px;
             width: 95%;
-            max-width: 440px;
+            max-width: 460px;
             text-align: center;
             border: 2px solid #ff0080;
             box-shadow: 0 0 45px rgba(255, 0, 128, 0.45);
@@ -255,26 +255,43 @@
             overflow-y: auto;
         }
         .modal-box h3 { margin-bottom: 8px; color: #ff8800; font-size: 21px; font-weight: 900; }
+        
+        /* Dual QR Grid */
+        .qr-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 12px 0 8px;
+            flex-wrap: wrap;
+        }
+        .qr-item {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 119, 0, 0.4);
+            border-radius: 14px;
+            padding: 10px;
+            width: 165px;
+        }
         .qr-box {
             background: #ffffff;
-            padding: 10px;
-            border-radius: 12px;
+            padding: 8px;
+            border-radius: 10px;
             display: inline-block;
-            margin: 10px auto 5px;
-            box-shadow: 0 0 20px rgba(255, 119, 0, 0.4);
+            box-shadow: 0 0 15px rgba(255, 119, 0, 0.3);
         }
         .qr-box img {
-            width: 150px;
-            height: 150px;
+            width: 130px;
+            height: 130px;
             display: block;
             object-fit: contain;
         }
-        .qr-label {
+        .qr-tag {
             font-size: 12px;
+            font-weight: 900;
             color: #ff9900;
-            font-weight: bold;
-            margin-bottom: 10px;
+            margin-top: 6px;
+            text-transform: uppercase;
         }
+
         .payment-info {
             background: rgba(0, 0, 0, 0.65);
             padding: 14px;
@@ -357,7 +374,7 @@
         <!-- Free Trial -->
         <div class="card">
             <div class="plan-name">Free Speed Demo</div>
-            <div class="price">Rs. 0 <span>/ 30 minute</span></div>
+            <div class="price">Rs. 0 <span>/ 30 Minutes</span></div>
             <ul>
                 <li>Test Real Auto-Drop Speed</li>
                 <li>Basic Alphabet Fire Mode</li>
@@ -400,24 +417,34 @@
     <div id="payModal" class="modal">
         <div class="modal-box">
             <h3 id="selectedPlan">Payment Details</h3>
-            <p style="color:#d4d4d8; font-size:13px;">QR Code scan karen ya neeche diye gaye account par payment bhej kar screenshot WhatsApp par send karen:</p>
+            <p style="color:#d4d4d8; font-size:13px;">Easypaisa ya UBL QR Code scan karen, ya account number copy karke screenshot WhatsApp par send karen:</p>
             
-            <!-- QR Code Image -->
-            <div class="qr-box">
-                <img src="qr.png" alt="Scan QR Code to Pay">
+            <!-- Dual QR Codes -->
+            <div class="qr-grid">
+                <div class="qr-item">
+                    <div class="qr-box">
+                        <img src="ep-qr.png" alt="Easypaisa QR">
+                    </div>
+                    <div class="qr-tag">🟢 Easypaisa QR</div>
+                </div>
+                <div class="qr-item">
+                    <div class="qr-box">
+                        <img src="ubl-qr.png" alt="UBL QR">
+                    </div>
+                    <div class="qr-tag">🔵 UBL Bank QR</div>
+                </div>
             </div>
-            <div class="qr-label">📱 Scan via Any Banking App / Easypaisa / Raast</div>
 
             <div class="payment-info">
                 <strong>Easypaisa:</strong> <span id="epNum">03486938942</span>
                 <button class="copy-btn" onclick="copyText('epNum')">Copy</button>
-                <span class="acc-title">Title: EASYPAISA_ZAHIDA AURANG ZAIB</span>
+                <span class="acc-title">Title:ZAHIDA AURANG ZAIB</span>
                 
                 <hr style="border-color: #27272a; margin: 8px 0;">
                 
                 <strong>UBL Bank:</strong> <span id="ublNum">030226300817</span>
                 <button class="copy-btn" onclick="copyText('ublNum')">Copy</button>
-                <span class="acc-title">Title: Zahida O rang Zaib</span>
+                <span class="acc-title">Title: Zahida Orang Zaib</span>
             </div>
             <a href="https://wa.me/923716372484" target="_blank" class="whatsapp-btn">Send Screenshot on WhatsApp</a>
             <br>
