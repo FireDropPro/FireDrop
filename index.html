@@ -240,59 +240,87 @@
             justify-content: center;
             align-items: center;
             z-index: 999;
+            padding: 15px;
         }
         .modal-box {
             background: linear-gradient(145deg, #1e1028, #0f0716);
-            padding: 32px;
+            padding: 24px;
             border-radius: 20px;
-            width: 90%;
-            max-width: 420px;
+            width: 95%;
+            max-width: 440px;
             text-align: center;
             border: 2px solid #ff0080;
             box-shadow: 0 0 45px rgba(255, 0, 128, 0.45);
+            max-height: 92vh;
+            overflow-y: auto;
         }
-        .modal-box h3 { margin-bottom: 12px; color: #ff8800; font-size: 24px; font-weight: 900; }
-        .payment-info {
-            background: rgba(0, 0, 0, 0.6);
-            padding: 18px;
+        .modal-box h3 { margin-bottom: 8px; color: #ff8800; font-size: 21px; font-weight: 900; }
+        .qr-box {
+            background: #ffffff;
+            padding: 10px;
             border-radius: 12px;
-            margin: 18px 0;
+            display: inline-block;
+            margin: 10px auto 5px;
+            box-shadow: 0 0 20px rgba(255, 119, 0, 0.4);
+        }
+        .qr-box img {
+            width: 150px;
+            height: 150px;
+            display: block;
+            object-fit: contain;
+        }
+        .qr-label {
+            font-size: 12px;
+            color: #ff9900;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .payment-info {
+            background: rgba(0, 0, 0, 0.65);
+            padding: 14px;
+            border-radius: 12px;
+            margin: 10px 0;
             text-align: left;
-            font-size: 15px;
-            line-height: 2.1;
+            font-size: 14px;
+            line-height: 1.8;
             border: 1px solid rgba(255, 119, 0, 0.4);
+        }
+        .acc-title {
+            color: #ff9900;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 2px;
         }
         .copy-btn {
             background: linear-gradient(90deg, #ff0055, #ff7700);
             color: #fff;
             border: none;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
             font-weight: bold;
             cursor: pointer;
             float: right;
-            margin-top: 4px;
         }
         .whatsapp-btn {
             background: linear-gradient(90deg, #16a34a, #22c55e);
             color: #fff;
-            padding: 14px 20px;
+            padding: 13px 20px;
             border-radius: 12px;
             text-decoration: none;
             font-weight: 900;
             display: inline-block;
-            margin-top: 10px;
+            margin-top: 8px;
             width: 100%;
-            font-size: 16px;
+            font-size: 15.5px;
             box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
         }
         .close-btn {
-            margin-top: 15px;
+            margin-top: 10px;
             background: transparent;
             border: 1px solid #71717a;
             color: #a1a1aa;
-            padding: 8px 24px;
+            padding: 7px 24px;
             border-radius: 8px;
             cursor: pointer;
         }
@@ -329,7 +357,7 @@
         <!-- Free Trial -->
         <div class="card">
             <div class="plan-name">Free Speed Demo</div>
-            <div class="price">Rs. 0 <span>/ 24 hours</span></div>
+            <div class="price">Rs. 0 <span>/ 30 minute</span></div>
             <ul>
                 <li>Test Real Auto-Drop Speed</li>
                 <li>Basic Alphabet Fire Mode</li>
@@ -372,14 +400,26 @@
     <div id="payModal" class="modal">
         <div class="modal-box">
             <h3 id="selectedPlan">Payment Details</h3>
-            <p style="color:#d4d4d8; font-size:14px;">Neeche diye gaye account par payment bhej kar screenshot WhatsApp par send karen:</p>
-            <div class="payment-info">
-                <strong>Method:</strong> JazzCash / Easypaisa / UBL<br>
-                <strong>Account Title:</strong> Apka Naam Yahan<br>
-                <strong>Account Number:</strong> <span id="accNum">03000000000</span>
-                <button class="copy-btn" onclick="copyNumber()">Copy</button>
+            <p style="color:#d4d4d8; font-size:13px;">QR Code scan karen ya neeche diye gaye account par payment bhej kar screenshot WhatsApp par send karen:</p>
+            
+            <!-- QR Code Image -->
+            <div class="qr-box">
+                <img src="qr.png" alt="Scan QR Code to Pay">
             </div>
-            <a href="https://wa.me" target="_blank" class="whatsapp-btn">Send Screenshot on WhatsApp</a>
+            <div class="qr-label">📱 Scan via Any Banking App / Easypaisa / Raast</div>
+
+            <div class="payment-info">
+                <strong>Easypaisa:</strong> <span id="epNum">03486938942</span>
+                <button class="copy-btn" onclick="copyText('epNum')">Copy</button>
+                <span class="acc-title">Title: EASYPAISA_ZAHIDA AURANG ZAIB</span>
+                
+                <hr style="border-color: #27272a; margin: 8px 0;">
+                
+                <strong>UBL Bank:</strong> <span id="ublNum">030226300817</span>
+                <button class="copy-btn" onclick="copyText('ublNum')">Copy</button>
+                <span class="acc-title">Title: Zahida O rang Zaib</span>
+            </div>
+            <a href="https://wa.me/923716372484" target="_blank" class="whatsapp-btn">Send Screenshot on WhatsApp</a>
             <br>
             <button class="close-btn" onclick="closeModal()">Close</button>
         </div>
@@ -391,15 +431,15 @@
             document.getElementById('payModal').style.display = 'flex';
         }
         function openTrial() {
-            window.open('https://wa.me', '_blank');
+            window.open('https://wa.me.', '_blank');
         }
         function closeModal() {
             document.getElementById('payModal').style.display = 'none';
         }
-        function copyNumber() {
-            var num = document.getElementById('accNum').innerText;
+        function copyText(elementId) {
+            var num = document.getElementById(elementId).innerText;
             navigator.clipboard.writeText(num);
-            alert('Account Number Copied: ' + num);
+            alert('Copied: ' + num);
         }
     </script>
 
