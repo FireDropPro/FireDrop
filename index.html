@@ -9,6 +9,8 @@
     body { background: #090514; color: #fff; line-height: 1.6; }
     .container { max-width: 960px; margin: auto; padding: 24px 16px; }
     header { text-align: center; padding: 40px 16px; background: radial-gradient(circle at top, #2a0e45, #090514 70%); border-bottom: 1px solid #281542; }
+    .dp-wrap { margin: 0 auto 16px; width: 118px; height: 118px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #ff6a00, #ee0979, #00ff88); box-shadow: 0 0 25px rgba(255, 106, 0, 0.55); }
+    .dp-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; background: #090514; }
     .badge { display: inline-block; background: #ff0055; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 12px; }
     h1 { font-size: 2.3rem; color: #ff8800; margin-bottom: 10px; }
     .subtitle { color: #d1c4e9; font-size: 1.05rem; max-width: 650px; margin: 0 auto 24px; }
@@ -26,9 +28,11 @@
     .card ul { list-style: none; margin: 12px 0 20px; color: #ccc; font-size: 0.95rem; }
     .card ul li { margin-bottom: 6px; }
     .payment-box { background: #140b24; border: 1px solid #3a1f61; border-radius: 14px; padding: 24px; text-align: center; }
-    .acc-row { background: #1f1136; padding: 12px 16px; border-radius: 10px; margin: 10px auto; max-width: 480px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .copy-btn { background: #ff7700; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .steps { background: #120920; border-left: 4px solid #00ff88; padding: 18px 20px; border-radius: 8px; margin-top: 20px; }
+    .qr-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin: 20px 0; }
+    .qr-card { background: #1f1136; border: 1px solid #3c2166; border-radius: 12px; padding: 16px; width: 230px; text-align: center; }
+    .qr-card h4 { color: #00ff88; margin-bottom: 10px; font-size: 1rem; }
+    .qr-card img { width: 180px; height: 180px; object-fit: contain; border-radius: 8px; background: #fff; padding: 6px; }
+    .steps { background: #120920; border-left: 4px solid #00ff88; padding: 18px 20px; border-radius: 8px; margin-top: 20px; text-align: left; }
     .steps ol { margin-left: 20px; color: #e0d7f5; }
     .steps li { margin-bottom: 8px; }
     footer { text-align: center; padding: 30px 16px; color: #887a9e; font-size: 0.9rem; margin-top: 40px; border-top: 1px solid #221238; }
@@ -37,6 +41,9 @@
 <body>
 
   <header>
+    <div class="dp-wrap">
+      <img src="dp.jpg.png" alt="FireDrop Pro Owner DP" />
+    </div>
     <div class="badge">🔥 OFFICIAL RELEASE v10.5 — ANDROID & EMULATOR</div>
     <h1>FireDrop Pro 0ms Keyboard</h1>
     <p class="subtitle">Ultra-fast 1-tap instant drop for Yalla Ludo. Tap any letter for 0ms drop or type multi-digit numbers with automatic instant send.</p>
@@ -104,30 +111,34 @@
     </div>
 
     <div class="section" id="payment">
-      <h2 class="section-title">💳 Payment & Activation</h2>
+      <h2 class="section-title">💳 Scan QR & Activate VIP Plan</h2>
       <div class="payment-box">
-        <p style="color:#d1c4e9;margin-bottom:14px;">Download the APK first, send payment to any account below, and message us on WhatsApp with your screenshot to receive your VIP activation code.</p>
-        <div class="acc-row">
-          <span><strong>Easypaisa / JazzCash:</strong> <span id="epNum">0300-0000000</span></span>
-          <button class="copy-btn" onclick="copyText('epNum')">Copy</button>
+        <p style="color:#d1c4e9;">Scan any QR code below to pay via Easypaisa or UBL, then share your payment screenshot with Admin to get your VIP activation code.</p>
+
+        <div class="qr-grid">
+          <div class="qr-card">
+            <h4>📱 Easypaisa QR</h4>
+            <img src="ep-qr.png.png" alt="Easypaisa QR Code" />
+          </div>
+          <div class="qr-card">
+            <h4>🏦 UBL Bank QR</h4>
+            <img src="ubl-qr.png.png" alt="UBL Bank QR Code" />
+          </div>
         </div>
-        <div class="acc-row">
-          <span><strong>UBL Bank Account:</strong> <span id="ublNum">0000-0000000000</span></span>
-          <button class="copy-btn" onclick="copyText('ublNum')">Copy</button>
-        </div>
-        <div style="margin-top:18px;">
+
+        <div style="margin-top:16px;">
           <a href="app-debug.apk" download="FireDrop-Pro-v10.5.apk" class="btn btn-secondary">⬇️ Download FireDrop APK Now</a>
         </div>
-      </div>
 
-      <div class="steps">
-        <h3 style="color:#00ff88;margin-bottom:10px;">📲 How to Install & Setup on Phone:</h3>
-        <ol>
-          <li>Tap <strong>Download APK</strong> above and install <strong>FireDrop Pro v10.5</strong> (allow "Install from unknown sources" if asked).</li>
-          <li>Open the app, enter <strong>DEMO30</strong> (or your VIP code), and tap <strong>Activate Access Code</strong>.</li>
-          <li>Turn ON <strong>1. Enable FireDrop Keyboard</strong>, <strong>2. Select FireDrop Keyboard</strong>, and <strong>3. Enable 0ms Auto-Send Engine</strong> in Accessibility.</li>
-          <li>Open Yalla Ludo, tap the chat box, and enjoy instant 0ms drops!</li>
-        </ol>
+        <div class="steps">
+          <h3 style="color:#00ff88;margin-bottom:10px;">📲 How to Install & Setup on Phone:</h3>
+          <ol>
+            <li>Tap <strong>Download APK</strong> above and install <strong>FireDrop Pro v10.5</strong> (allow "Install from unknown sources" if asked).</li>
+            <li>Open the app, enter <strong>DEMO30</strong> (or your VIP code), and tap <strong>Activate Access Code</strong>.</li>
+            <li>Turn ON <strong>1. Enable FireDrop Keyboard</strong>, <strong>2. Select FireDrop Keyboard</strong>, and <strong>3. Enable 0ms Auto-Send Engine</strong> in Accessibility.</li>
+            <li>Open Yalla Ludo, tap the chat box, and enjoy instant 0ms drops!</li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -136,12 +147,5 @@
     &copy; 2026 FireDrop Pro Official. All rights reserved.
   </footer>
 
-  <script>
-    function copyText(id) {
-      const txt = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(txt);
-      alert("Copied: " + txt);
-    }
-  </script>
 </body>
 </html>
